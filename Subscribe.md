@@ -41,7 +41,19 @@ It is necessary to prevent yourself from getting a "Message Too Large" gateway r
 
 
 ## Multiplexed channels
+With channel multiplexing, a client can subscribe to many channels via a single socket connection and receive messages from all subscribed channels which is automatically managed by PubNub on the server.
+
+Can channel multiplexing invoke a callback per channel?
+Yes, you can define a different callback for each channel. This requires that you invoke subscribe once for each separate callback.
+
 Channel Multiplexing enables developers to subscribe to up to 50 single channels over a single TCP socket. On mobile devices, its easy to realize the network bandwidth and battery power savings gained from channel multiplexing.
+
+You cannot multiplex channels of different keys into a single socket connection
+
+How to know what channel from multiplexed channel a message is coming from 
+https://www.pubnub.com/knowledge-base/discussion/304/how-do-i-know-which-channel-a-message-came-from
+
+
 
 ## Wildcards
 Yes, currently you can have up to three levels deep with your channel segment hierarchies: a.b.c
