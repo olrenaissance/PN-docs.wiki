@@ -1,13 +1,9 @@
-# Message
-Messages exceeding the 32 KB size limit will not be delivered by PubNub and an error JSON structure (code, message and timestamp) such as [0,"Message Too Large","13524237335750949"] is returned.
-It is the application's responsibility to verify that message sizes are kept below the preset size limit. We recommend to keep message sizes well below the set limit to ensure sufficient headroom since messages are URL-encoded prior to delivery. Messages sent successfully also return a JSON structure, such as [1,"Sent","13524237026825686"].
-PubNub service includes an auto-reconnect message catch up mechanism to ensure that published messages are not lost.
-A subscribed client that experiences a network disconnect (e.g. a mobile device losing signal or switching from 3G to/from WiFi), is automatically reconnected to PubNub servers. Any messages published during the period of disconnect are delivered instantly to the subscribed client. 
-The default message queue (FIFO) size is 100 messages. Consequently, publishing past 100 messages inevitably results in older messages overflowing the queue and getting discarded.
-It is necessary to prevent yourself from getting a "Message Too Large" gateway response by ensuring you aren't going to be sending too large of payloads on a per-message basis.
- 
-
-
+## Message
+A message in PubNub is a data payload and the channel it is published to in PubNub. It can contain any serialized JSON data (including Booleans, Strings, Numbers, Arrays, and Objects).
+A publishing client publishes messages to a given channel, and a subscribing client receives only the messages associated with the channels it has subscribed to.
+PubNub messages must have a maximum size of 32 KB. This includes both the data payload and the channel. The message size is calculated after all URL encoding and JSON serialization has occured. Depending on your data, this could add > 4X the original message size.
+When a messages exceeds the 32 KB size limit, it is rejected by PubNub and an error JSON structure (code, message and timestamp) is returned, such as 
+     [0,"Message Too Large","13524237335750949"]
 
 
 # Channel
