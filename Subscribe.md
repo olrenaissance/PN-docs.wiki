@@ -53,6 +53,10 @@ You cannot multiplex channels of different keys into a single socket connection
 How to know what channel from multiplexed channel a message is coming from 
 https://www.pubnub.com/knowledge-base/discussion/304/how-do-i-know-which-channel-a-message-came-from
 
+Yes! All the client needs to do is subscribe to the channel group, and as channels are added/removed to the channel group by whatever means, the client will receive them.
+
+### Subscribing to duplicate channels
+You are subscribing to two channels group that have a channel in common, will you receive the message from the channel that is is in common twice ? -A: No, The server response won't duplicate a message in any case, The HTTP response will include the message in the first channel group you are subscribing to. Consequently you will be able to receive the message only in the message callback linked to the first subscribe method of the channel group
 
 
 ## Wildcards
