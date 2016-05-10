@@ -1,4 +1,9 @@
-Keeping your messages < 1.5KB in size will allow them to fit into a single TCP packet!
+Keeping your messages under 1.5KB in size will allow them to fit into a single TCP packet and will be delivered to PubNub instantaneously. This way you can optimize your message delivery. It cannot go any faster.
+
+# Publish rate
+Currently there is no limitation as how many messages a second a single client or all your clients can publish. 
+
+Yes, you read it correctly, you can send as many messages per second to PubNub. And if you do not trust us, go ahead and try us, we are not afraid ! :) But be careful that might turn into an expensive experiment. 
 
 # Error codes
 
