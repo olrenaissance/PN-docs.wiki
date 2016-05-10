@@ -3,6 +3,7 @@ PubNub allows data messages to be exchanged between a publishing client and a su
 Obviously, a client can play the roles of a publishing and of a subscribing client alternatively or simultaneously.
 
 
+
 The implementation of PubNub relies on a very small number of key concepts. 
 
 ## Message
@@ -13,22 +14,29 @@ PubNub messages must have a maximum size of 32 KB. This includes both the data p
 
 When a messages exceeds the 32 KB size limit, it is rejected by PubNub and an error JSON structure  is returned, such as 
 
-     [code, message and timestamp]
+     [code, message, timestamp]
      [0,"Message Too Large","13524237335750949"]
 
 
 # Channel
-Channels are an abstraction, similar to "chat rooms". Any message sent using PubNub, will be over a channel. A message consists of a channel, and its associated data payload. A publishing client publishes messages to a given channel, and a subscribing client receives only the messages associated with the channels it has subscribed to.
-There is no limit (or additional cost) that is associated to the number of channels your application is using. 
-Channels are transient resources created instantly upon publishing a message to an arbitrary channel name.
-Channel names are UTF-8 compatible. The only characters that are not valid to be used in a channel name are:
-comma ,
-colon :
-period .
-astrick *
-slash /
-backslash: \
-non-printable ASCII control characters
+A channel is a logical connection between publishing and subscribing clients. Any message sent using PubNub will be over a channel. You can think about it as something similar to a chat room. 
+As such, there is no distinction in PubNub between public, or private channel. 
+
+
+### Creating and deleting a channel
+Channels are transient resources in PubNub’s Data Stream Network. They are created instantly upon publishing a message to an arbitrary channel name. They cease to exist when no device is publishing data to that channel.
+In other words, there is no method or command required to create, instantiate or delete a channel. Just give it a name and start publishing to it.
+Similarly, there is no limitation as how many channels you can create. 
+
+### Naming a channel
+PubNub has very flexible naming conventions for channels. Channel names just have to be UTF-8 compatible. The only characters that are not valid to be used in a channel name are:
+comma - ","
+colon -  ":"
+period -  "."
+asterisk - "*"
+slash - "/"
+backslash -  "\"
+non-printable ASCII control characters, and
 Unicode zero
 
 
