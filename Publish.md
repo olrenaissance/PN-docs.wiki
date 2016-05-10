@@ -15,6 +15,6 @@ Similarly, when messages are rejected by PubNub, the message is deleted by PubNu
      [0,"Message Too Large","13524237335750949"]
 
 # Protocol supported
-
+Currently PubNub supports HTTP / HTTPS only. We might consider supporting additional protocols such as MQTT or CoAP in the future.
 
 
