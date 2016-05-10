@@ -47,7 +47,9 @@ PubNub has very flexible naming conventions for channels. Channel names just hav
 
 
 
-# UUID
+# UUID 
+UUIDs (Universally Unique Identifier) are used to identify clients in PubNub. A UUID is simply a 128-bit value. When you create a UUID, PubNub doesn't provide any constraint. It doesn't even ensure that the UUID is unique within your Keyset space. 
+
 
 # App
 
