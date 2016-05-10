@@ -30,14 +30,14 @@ Similarly, there is no limitation as how many channels you can create.
 
 ### Naming a channel
 PubNub has very flexible naming conventions for channels. Channel names just have to be UTF-8 compatible. The only characters that are not valid to be used in a channel name are:
-comma - ","
-colon -  ":"
-period -  "."
-asterisk - "*"
-slash - "/"
-backslash -  "\"
-non-printable ASCII control characters, and
-Unicode zero
+* comma - ","
+* colon -  ":"
+* period -  "."
+* asterisk - "*"
+* slash - "/"
+* backslash -  "\"
+* non-printable ASCII control characters, and
+* Unicode zero
 
 
 
