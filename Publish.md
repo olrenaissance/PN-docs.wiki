@@ -6,11 +6,13 @@ It is the application's responsibility to verify that message sizes are kept bel
 
 When messages are sent successfully, the following JSON structure is returned: 
 
+     [code, message, timestamp]
      [1,"Sent","13524237026825686"]
 
 Similarly, when messages are rejected by PubNub, the message is deleted by PubNub and the following JSON structure is returned:
 
-     [0,"message deleted",...]
+     [code, message, timestamp]
+     [0,"Message Too Large","13524237335750949"]
 
 # Protocol supported
 
