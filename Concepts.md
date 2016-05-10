@@ -26,7 +26,7 @@ As such, there is no distinction in PubNub between public, or private channel.
 ### Creating and deleting a channel
 Channels are transient resources in PubNub’s Data Stream Network. They are created instantly upon publishing a message to an arbitrary channel name. They cease to exist when no device is publishing data to that channel.
 In other words, there is no method or command required to create, instantiate or delete a channel. Just give it a name and start publishing to it.
-Similarly, there is no limitation as how many channels you can create. 
+Similarly, there is no limitation as how many channels you can create. Your application can use a single or millions of channels. 
 
 ### Naming a channel
 PubNub has very flexible naming conventions for channels. Channel names just have to be UTF-8 compatible. The only characters that are not valid to be used in a channel name are:
@@ -48,9 +48,16 @@ PubNub has very flexible naming conventions for channels. Channel names just hav
 
 
 # UUID 
-UUIDs (Universally Unique Identifier) are used to identify clients in PubNub. A UUID is simply a 128-bit value. When you create a UUID, PubNub doesn't provide any constraint. It doesn't even ensure that the UUID is unique within your Keyset space. 
+UUIDs (Universally Unique Identifier) are used to identify clients in PubNub. 
+
+A UUID is simply a 128-bit value. Unlike channel, special characters, unicode zero, or ASCII control characters are allowed. 
+
+To make proper use of UUIDs in your application, UUIDs should be unique. However, PubNub does not provide any mechanism to ensure a UUID is unique within your Keyset space. 
 
 
 # App
 
+
 # Account
+When you sign up for PubNub, an account is automatically created for you. Your account is accessible through the PubNub portal (https://admin.pubnub.com).
+When you'll start developing with PubNub, you'll be able to create Publishing and Subscribing keys, and get information about your PubNub usage.
