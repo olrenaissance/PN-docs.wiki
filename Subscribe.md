@@ -33,3 +33,74 @@ A subscribed client that experiences a network disconnect (e.g. a mobile device 
 
 The default message queue (FIFO) size is 100 messages. Consequently, publishing past 100 messages inevitably results in older messages overflowing the queue and getting discarded.
 It is necessary to prevent yourself from getting a "Message Too Large" gateway response by ensuring you are not going to be sending too large of payloads on a per-message basis.
+
+
+# Subscribing channels
+
+## Single channels
+
+
+## Multiplexed channels
+Channel Multiplexing enables developers to subscribe to up to 50 single channels over a single TCP socket. On mobile devices, its easy to realize the network bandwidth and battery power savings gained from channel multiplexing.
+
+## Wildcards
+Yes, currently you can have up to three levels deep with your channel segment hierarchies: a.b.c
+
+Valid wildcard channel names:
+
+a.*
+a.b.*
+a.b
+a.b.c
+Technically speaking, the last two examples are just single channels without any wildcards, but you can subscribe to any of the above forms.
+
+Invalid wildcard channel names:
+
+* - can not wildcard at the top level to subscribe to all channels
+.* - can not start with a .
+a.*.b - * must be at the end
+a. - the . must be followed by a * when it is at the end of the name
+a* - * must always be preceded with a .
+a*b - * must always be preceded with a . and .* must always be at the end
+NOTE: The above invalid channel names will actually succeed if you attempt to subscribe to them. They will even succeed when you publish to them. But they will not operate as literal channel names and not as wildcard channels. So it is highly recommended that you do not use the invalid forms so as not to confuse the intent of the channel names with wildcard behaviors.
+
+Wildcard Channel Publish Errors
+
+As stated above, there are valid wildcard channel names and invalid wildcard channel names and even the invalid channel names can be successfully subscribed to without error and published to and subscribes to those invalid channel names will succeed. But it only works as a single, literal channel name and with wildcard behaviors.
+
+The one exception to this rule is channels with more than two . characters. If you attempt subscribe to a channel with more than two . characters (more than three segments) it will succeed, but you will not be able to publish to those channels.
+
+a.b.c.d - too many segments
+a.b.c.* - too many segments
+If you do attempt to publish to channel names with more than three segments (more than two . delimiters), then you will receive a 400 INVALID error response.
+
+Once enabled, developers MUST use .* to denote a wildcard subscription. Implicitly, a * at the end of channel names will NOT get translated to .* and will result in a subscribe error.
+
+## Channel Groups
+Channel Groups allows PubNub developers to bundle thousands of channels into a group that can be identified by name. These Channel Groups can then be subscribed to, receiving data from the many backend-channels the channel group contains.
+
+any keys created does not have a limit on the number of channel groups that can be created
+
+Subscribe to a channel group the same way as a single channel
+
+Each client connection (instance of the PubNub object) can subscribe to a total of 10 channel groups. ??
+
+Channel Groups is a new feature that is part of the Stream Controller add-on. Channel groups is a new way to subscribe to multiple channels with a single connection (multiplexing). You can still use multiplexing but you may know that it is limited to about 100 channels per connection.
+
+With channel groups, you can add up to 2000 channels to a single channel group and you can subscribe to a total of 10 channel groups for a grand total of 20,000 channels.
+
+The list of channels in a channel group is maintained on the server instead of the client and channels can be added or removed by the client or the server on all of the clients' behalf (all clients that have subscribed to the channel group).
+
+When building with channel-groups, you may create an unlimited number of these uniquely named channel groups, each with up to 2000 channels in them. Up to 10 channel groups may be subscribed to per PubNub instance. 
+
+A Channel Group can be visible by multiple users, just like any channel.
+
+Create a channel group
+Add a channel to a channel group
+Remove a channel to a channel group
+
+
+Make sure the channel group has at least one channel added to it before subscribing to the channel.
+
+Subscribing to a channel group with no channels will result in a 400 response code.
+Removing the last channel from a channel group will also result in a 400 response code.
