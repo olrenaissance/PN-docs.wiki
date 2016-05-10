@@ -99,7 +99,7 @@ any keys created does not have a limit on the number of channel groups that can 
 
 Subscribe to a channel group the same way as a single channel
 
-Each client connection (instance of the PubNub object) can subscribe to a total of 10 channel groups. ??
+Each client connection (instance of the PubNub object) can subscribe to a total of 10 channel groups. 
 
 Channel Groups is a new feature that is part of the Stream Controller add-on. Channel groups is a new way to subscribe to multiple channels with a single connection (multiplexing). You can still use multiplexing but you may know that it is limited to about 100 channels per connection.
 
