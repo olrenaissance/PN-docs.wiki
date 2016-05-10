@@ -1,27 +1,36 @@
-### # Introduction
+### Introduction
 - DSN
 - Latency
 - Availability
 - PoP
-### # Concepts
+
+### Concepts
 - App
 - Keyset
 - Channel
 - UUID
 - Account
-### # Publish
+
+### Publish
 - Polling
 - Longpolling
 - Streaming
 - Websocket
-### # Subscribe
+
+### Subscribe
 - Channel
 - Multiplexed channels
 - Channel Groups
 - Wildcards
-### # Presence
-### # History
-### # PAM
-### # Mobile Push
-### # Portal
-### # API
+
+### Presence
+
+### History
+
+### PAM
+
+### Mobile Push
+
+### Portal
+
+### API
