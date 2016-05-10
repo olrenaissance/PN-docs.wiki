@@ -6,7 +6,7 @@ Obviously, a client can play the roles of a publishing and of a subscribing clie
 
 The implementation of PubNub relies on a very small number of key concepts. 
 
-## Message
+# Message
 In PubNub, a message is comprised of a data payload and the name of the channel it is published to. It is expressed in JSON format, and before it is serialized in JSON, it can contain any native types (Booleans, Strings, Numbers, Arrays) or Objects.
 
 
