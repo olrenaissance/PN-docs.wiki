@@ -1,9 +1,9 @@
-# Introduction
+### # Introduction
 - DSN
 - Latency
 - Availability
 - PoP
-# Concepts
+### # Concepts
 - App
 - Keyset
 - Channel
