@@ -5,6 +5,10 @@ Currently there is no limitation as how many messages a second a single client o
 
 Yes, you read it correctly, you can send as many messages per second to PubNub. And if you do not trust us, go ahead and try us, we are not afraid ! :) But be careful that might turn into an expensive experiment. 
 
+The recommendation is more like 10 to 12 per second per channel (upper end before you potentially have a missed messages scenario). There isn’t actually a publish rate limit but rather, there is a practical subscriber limitation.
+
+PubNub will handle as many messages as you through at it but typically subscribers can’t keep up. Because of this practical limitation, the size of our in-memory channel message queues (on the server side) are 100 messages. As messages are published they are sent to subscribers and added to this queue. As more messages come, older messages are pushed off the end of the queue. So if you publish 100 messages followed by another 100 a second later, the subscriber(s) will not be able to consume them fast enough and will miss messages. So you kind of get the effect you are asking for but it is not predictable or configurable.
+
 # Error codes
 
 It is the application's responsibility to verify that message sizes are kept below the 32 KB size limit. We recommend to keep message sizes well below this limit to ensure sufficient headroom, since messages are URL-encoded prior to delivery. 
@@ -22,4 +26,12 @@ Similarly, when messages are rejected by PubNub, the message is deleted by PubNu
 # Protocol supported
 Currently PubNub supports HTTP / HTTPS only. We might consider supporting additional protocols such as MQTT or CoAP in the future.
 
+# Publishing to channels
+
+### Single channels
+
+### Single channels with "structure"
+
+### Channel groups
+Currently you cannot publish to a channel group
 
