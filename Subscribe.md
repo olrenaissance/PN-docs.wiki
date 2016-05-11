@@ -72,6 +72,13 @@ However, there is no way to guarantee that the network connection between the su
 
 Subscribers with troubled connections or that were offline by intention can still retrieve missed messages.
 
+## Simultaneous connections
+How many simultaneous connections can a connected client maintain with the PubNub server?
+
+You can open as many connections to PubNub as your client will permit (varies with platform: web/browser, server, mobile device, embedded) but you really only need to open one connection and use our Stream Controller add-on (Channel Groups and Multiplexing) to subscribe to many different channels at the same time.
+
+
+
 
 ## Auto reconnect and catch up mechanism
 
