@@ -80,20 +80,14 @@ Where Now - which channel(s) an individual user is subscribed to
 #Subscribing to Presence channels
 Subscribe to the presence channel by appending -pnpres suffix to your channel name. On this channel you will receive the following types of message events: join, leave, timeout & state-change.
 
+Multiplexing works across presence channels just like any other channel.
+
+
+
 #Presence webhook
 Presence Webhooks provide a means for your server to be notified whenever presence events occur on any channel for your keys. This provides an easy to scale solution for your server side application to monitor the presence events.
 https://www.pubnub.com/knowledge-base/discussion/1128/can-pubnub-call-my-server-via-webhooks-when-presence-events-occur
 
 Without Presence Webhooks, your server would have to subscribe to all the channels'  -pnpres channels, but this can be a tedious task to stay on top of if your app has thousands of channels or more. There are network, memory and CPU limitations to your server and so you will have to scale this across multiple server instances without duplicating presence channel subscriptions. This is commonly referred to as a fan-in (many publishers to one/few subscribers) design pattern.
 
-This can be done and has been done by some PubNub customers but it is not a solution we will be laying out in this post. If you require a fan-in architecture, please contact PubNub Support to talk to your Customer Success Manager and Solutions Architect about fan-in best practices.
-
-So if you are going to have thousands of channels and you would rather not go down the fan-in implementation road, then you will find Webhooks to be easier to implement and scale with traditional, well-known web infrastructure (load balancers, web and app servers provided by your application service providers like Heroku, Rackspace, Azure, Amazon and others).
-
-## Implementing Webhook
-Whatever you choose, you need to provide the sub-key and the REST URIs to PubNub Support to configure this for you. You likely will have more than one sub-key with different endpoints for different server environments (dev, test, production, for example).
-
-## Webhook response status
-t is important that your REST endpoint implementation return a 200 response code immediately upon receiving the Webhook from PubNub. Failure to do so will result in PubNub sending duplicate events because PubNub assumes no response means your server did not receive the event.
-
-PubNub will wait five seconds for the 200 response before trying again. After a third retry (four total attempts), PubNub will no longer attempt to send that particular event to your server.
+This can be done and has been done by some PubNub customers but it is not a solution we will be laying out in this post. If you require a fan-in architecture, please contact PubNub Support to talk to 
