@@ -46,6 +46,15 @@ When a message is received the value of sender_id key can be inspected to see if
 Note: there is no requirement for a client to subscribe to a channel in order to publish on that channel.
 
 
+My application users log on, log off and then later log on again. How do I discard queued messages from the old session?
+
+There are two solutions to address this:
+
+Set restore:false. This will prevent old messages from being sent to a user that logged off and back on again.
+Include timestamps with published messages. Your application can ignore messages dating before a set delay.
+
+
+
 ## Webhooks
 You can do webhook with presence (see Presence section)
 
