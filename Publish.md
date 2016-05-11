@@ -35,7 +35,19 @@ What happens to messages published to a channel when no subscriber is listening 
 Messages published to a channel with no subscriber listening get put in a cache, retaining up to the most recent 100 messages. 
 
 ### Single channels with "structure"
+Instead of naming all your channels with a single string (channelA, channelB, etc), it might be a good design patter to introduce a pattern in your channel names. 
+
+We recommend to use "." to create a hierarchy in your channels. Currently PubNub accepts up to two "." per channel, so that you can create a hierarchy that is 3 level deep (such as: foo.bar.boo).
+
+For example, you can name your channels as follows. 
+
+     app.region1.david
+
+     app.region1.mary
+
+     app.region2.paul
+
+This can be very handy when your clients need to subscribe to some of your channels, but not all of them.
 
 ### Channel groups
-Currently you cannot publish to a channel group
-
+You can only publish to a specific channel. Channel groups are only used for subscription to multiple channels.
