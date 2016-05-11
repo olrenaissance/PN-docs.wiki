@@ -1,5 +1,7 @@
 PubNub's Channel Presence empowers your applications to Track online and offline status of clients in realtime.
 
+Channel presence adds awareness among channel subscribers so that they know who else is there. And channel subscribers can get notified every time a new subscriber joins and leaves by implementing the presence callback.
+
 Presence events are always tied to a specific device, and that specific device is identified via the PubNub UUID.
 
 Presence provides authoritative information on:
