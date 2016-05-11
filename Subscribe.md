@@ -64,6 +64,32 @@ PubNub does not order messages and in general does not guarantee that they are s
 
 From a practical standpoint, as long as the publisher sends messages at a slower rate than the consumer can receive them, you can assume with reasonable confidence that messages will be kept in order. The above also applies to messages retrieved via History API.
 
+Are published messages guaranteed to be delivered to subscribers?
+
+PubNub is not a guaranteed message delivery service, though we want to provide as much information as possible. For example, a Sent status code returned to the message publisher still does not guarantee that the message is delivered but it does mean that the PubNub network has received the message and has already sent it along to all currently connected subscribers.
+
+However, there is no way to guarantee that the network connection between the subscribers and PubNub has not been interrupted. We are incrementally adding automatic features which will improve deliverability but the QoS of the last mile of connectivity is not within PubNub's control.
+
+Subscribers with troubled connections or that were offline by intention can still retrieve missed messages.
+
+
+## Auto reconnect and catch up mechanism
+
+Can I rely on PubNub's in-memory queuing mechanism to backfill historical messages?
+
+PubNub's auto-reconnect and catchup mechanism is designed to handle brief network interruptions (e.g. driving through a tunnel, switching from WiFi to cellular, from one cell tower to another, etc.). That mechanism is effective whereby a resuming subscribe is able to deliver published messages that were missed during a dropped network connection.
+
+The subscribe in-memory queue is volatile and serves as a high-performance message cache utilizing optimized system resources and subject to garbage collection cycles (5 to 20 minute garbage collection cycle). Hence, it cannot be used for long-term catchup purposes.
+
+The default message queue (FIFO) size is 100 messages. Consequently, publishing past 100 messages inevitably results in older messages overflowing the queue and getting discarded. This should be kept in mind as another constraint of the in-memory queue in situations involving a fast publish scenario. If you had published more than 100 messages since the subscriber went offline you would lose messages that fell off that queue upon resuming the connection. 
+
+To guarantee message availability via access to historical messages, we always suggest using the history API which works in tandem with an enabled Storage/Replay feature.
+
+How can I access messages published to a channel prior to subscribing with a client?
+
+PubNub caches up to 100 published messages in-memory. When a new client subscribes, it will by default only deliver messages that occur after the subscribe happens, even if there are existing messages in the cache. You can retrieve in-memory cached messages for a new connection by subscribing with an older TimeToken, typically for up to 5 minutes from the time messages were published.
+
+However, historical message durability depends on the memory management status of the cluster you connect to.
 
 ## Webhooks
 You can do webhook with presence (see Presence section)
