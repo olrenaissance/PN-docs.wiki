@@ -2,7 +2,7 @@ PubNub allows data messages to be exchanged between a publishing client and a su
 
 Obviously, a client can play the roles of a publishing and of a subscribing client alternatively or simultaneously.
 
-
+Is there a limit to the number of client connections my application can have? No limit
 
 The implementation of PubNub relies on a very small number of key concepts. 
 
