@@ -1,3 +1,49 @@
+
+# Communication protocols
+
+# Publishing messages to PubNub
+
+## Publishing to a channel
+
+### Parameters
+
+* Publish key - A publish key as provided in your PubNub account. Learn more about PubNub Keyset.
+* Subscribe key - A Subscribe key associated to the Publish key.
+* Channel name - The name of the channel the message is published to. Channels are transient and only certain characters for names are allowed 
+* Message - The application message. The maximum length is 32 KB.
+* Store flag (optional) - A flag which, when set to true, prevents the message from being stored in PubNub when Presence is enabled. 
+* Auth key (optional) - The Auth key authorizing to publish on the channel, when Access Manager is enabled. 
+
+### Responses
+PubNub returns a response with an HTTP Status Code.
+
+* 200 – The call was successful. Refer to the detail usage by operation for more information on parsing the response.
+* 400 - The call was unsuccessful. At least one PubNub feature is not enabled for this Keyset. 
+* 403 – The call was unsuccessful, due to an issue with the Access Manager feature. Try again, without an auth URL parameter, or with a different auth URL parameter.
+
+The response is structured as a three-element array
+     [code, description, time token]
+* Array Element 0 - Integer – 1 or 0, where 1 is success, and 0 is error.
+* Array Element 1 - String – Description of the success or error, if available.
+* Array Element 2 - String – A Timetoken to characterize the PubNub time that PubNub accepted the Publish operation expressed as a Timetoken, on success only, otherwise Null.
+
+For example, a sample response from server [1,"Sent","14375189629170609"] contains the following fields:
+* The first element is an integer of value 1 representing success.
+* The second element is a string description of the success, which for 200 response codes will always be “Sent”.
+* The third element is the string Timetoken.
+
+### Lifetime of a message in PubNub
+When a message is successfully published to PubNub (200 response code), it is immediately delivered to all the subscribers of the channel and deleted from PubNub. 
+
+If a channel does not currently have any subscriber, the message is put in a cache and is retained as long as it is among the most recent 100 messages published to this channel for a maximum duration of 5 minutes. After that the message is deleted from PubNub.
+
+To retain messages for a longer period of time in PubNub, you can subscribe to the Presence feature.
+
+## Publishing to multiple channels
+
+
+# Naming your channels
+
 Keeping your messages under 1.5KB in size will allow them to fit into a single TCP packet and will be delivered to PubNub instantaneously. This way you can optimize your message delivery. It cannot go any faster.
 
 # Publish rate
@@ -30,9 +76,7 @@ Currently PubNub supports HTTP / HTTPS only. We might consider supporting additi
 
 ### Single channels
 
-What happens to messages published to a channel when no subscriber is listening on that channel?
 
-Messages published to a channel with no subscriber listening get put in a cache, retaining up to the most recent 100 messages. 
 
 ### Single channels with "structure"
 Instead of naming all your channels with a single string (channelA, channelB, etc), it might be a good design patter to introduce a pattern in your channel names. 
