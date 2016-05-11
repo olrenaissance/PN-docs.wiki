@@ -50,6 +50,10 @@ Publishing and Subscribing Keys are generated and managed by PubNub. You can cre
 
 Using different Keysets in your application allows you to segregate data in the application and make sure that a subscribing client will only get messages it is supposed to.
 
+The same publish & subscribe keys can be used when you upgrade / downgrade your PubNub plan.
+
+
+
 # UUID 
 UUIDs (Universally Unique Identifier) are used to identify clients in PubNub. 
 
