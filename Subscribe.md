@@ -1,6 +1,8 @@
 This function causes the client to create an open TCP socket to the PubNub Real-Time Network and begin listening for messages on a specified channel. To subscribe to a channel the client must send the appropriate subscribe_key at initialization.
 By default a newly subscribed client will only receive messages published to the channel after the subscribe() call completes.
 
+a client does not have to subscribe to a channel in order to publish on that channel.
+
 # Protocol
 
 When it comes to subscribing to messages, PubNub is protocol agnostic. With PubNub you can use various protocols on your client to subscribe to messages, such as polling, long polling, http streaming, and WebSocket.
