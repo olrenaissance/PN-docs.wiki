@@ -83,6 +83,9 @@ To better understand presence events, the connection cycle must first be underst
 
 http://pubsub.pubnub.com/subscribe/demo/my_channel/0/123456789?uuid=123-456
 
+Picture here:
+https://www.pubnub.com/knowledge-base/discussion/308/what-is-the-subscribe-cycle
+
 When the initial subscribe request is made, the server will detect the provided UUID parameter value and fire a join event for this UUID. Once connected, there are three circumstances under which the client will disconnect:
 
 Explicit disconnect, server-induced, occurring after message push or 320-second server timeout. The client, upon receiving new message, will be disconnected by the server. The client will then reconnect with the current timetoken (part of the received message payload) and await the next series of messages. If no messages were received during a 320-second waiting period the server will tear down the connection automatically. The client is expected to reconnect again with the previously used timetoken. No Presence events are fired, as the client reconnects quickly after either a server timeout occurs or after successfully receiving a message from the server.
