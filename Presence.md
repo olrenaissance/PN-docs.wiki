@@ -24,6 +24,7 @@ Presence is configured on a per key basis for all channels subscribed by clients
 
 # UUID
 UUID’s should be unique among clients (or users) and should not be re-used.
+Application-generated Token ID
 
 To track unique clients, include a UUID with each subscribe request from a client (and cache it so it's consistent upon reconnects).
 by default, generate a unique static UUID when instantiated. This is called the sessionUUID which is set by the Pubnub.uuid() method at instantiation. Subscribers append a URL parameter of ?uuid=SESSION_UUID, where SESSION_UUID is the instance's sessionUUID. PubNub associates the subscriber connection with that UUID.
