@@ -72,6 +72,12 @@ However, there is no way to guarantee that the network connection between the su
 
 Subscribers with troubled connections or that were offline by intention can still retrieve missed messages.
 
+Why does my application keep receiving blank messages from PubNub through the REST API even when there is no data?
+
+PubNub sends back an empty keep-alive message (and a time token relative to the last message received from a client) at a certain rate. These messages do not count toward your message usage. You will only see these empty messages (which you can ignore) when using the REST API. You will not see those messages when using the PubNub client SDKs.
+
+
+
 ## Simultaneous connections
 How many simultaneous connections can a connected client maintain with the PubNub server?
 
