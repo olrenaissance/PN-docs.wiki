@@ -17,6 +17,17 @@ When a messages exceeds the 32 KB size limit, it is rejected by PubNub and an er
      [code, message, timestamp]
      [0,"Message Too Large","13524237335750949"]
 
+I'd like to understand how PubNub counts messages. If I publish a single message to 10,000 connected subscribers, do you count it as 1 message or 10,000 messages?
+
+PubNub counts both published and subscribed (sent and received) messages. In this example, the total would be counted as 10,001 messages.
+
+Other APIs that increment the message count are:
+
+history - one for each message fetched
+missed message catchup - one for each message fetched
+presence - one for each message sent (join, leave, timeout, state-change) and received (same scenario as publish/subscribe)
+mobile push notification - each push notification that is delivered is counted (unsuccessful attempts to deliver a push message are not counted)
+
 
 # Channel
 A channel is a logical connection between publishing and subscribing clients. Any message sent using PubNub will be over a channel. You can think about it as something similar to a chat room. 
