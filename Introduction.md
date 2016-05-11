@@ -6,7 +6,7 @@ A client publishes messages to PubNub and the messages are pushed to a single or
 
 A client can both publish and subscribe to messages, alternatively or simultaneously, or can have a more specialized role as a publisher or a subscriber only.
 
-# More than a proxy sever - A Data Stream Network
+# More than a proxy server - A Data Stream Network
 
 Now, a large number of open source (e.g. [socket.io](http://socket.io/)) or commercial (XX) also implement Pub/Sub.
 But PubNub (to the best of our knowledge) is unique in that it provides an entire NETWORK that follows the Pub/Sub paradigm and designed to operate at internet-scale and support commercial solutions requesting low-latency communication between clients.
