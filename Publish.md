@@ -30,6 +30,10 @@ Currently PubNub supports HTTP / HTTPS only. We might consider supporting additi
 
 ### Single channels
 
+What happens to messages published to a channel when no subscriber is listening on that channel?
+
+Messages published to a channel with no subscriber listening get put in a cache, retaining up to the most recent 100 messages. 
+
 ### Single channels with "structure"
 
 ### Channel groups
