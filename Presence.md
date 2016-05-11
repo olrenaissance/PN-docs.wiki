@@ -31,13 +31,39 @@ The sessionUUID can be any ASCII value. It does not have to follow the character
 
 Note that when a client makes a here_now or presence call, the UUID is not required in the query. These calls only retrieve occupancy/uuid info. On a per-channel basis, the UUIDs retrieved by presence or here_now callbacks are the same UUIDs registered during subscribe calls.
 
+How do I generate and re-use the same UUID for each launch of my application?
+
+The API for UUID storage will vary per SDK (iOS, Android, server side SDKs, etc.), but the generic algorithm remains the same:
+
+Retrieve the UUID value from device's local storage
+if UUID value exists, skip to step 2
+else UUID does not exist yet (first init)
+generate a new UUID
+save UUID to local device's storage (user profile, user defaults, etc)
+init PubNub instance and set the UUID
+
+
 
 # Join event
 A join event is fired when a user first subscribes to a channel.
 
+If I subscribe a second time to the same channel with the same UUID, does the join event trigger again?
+
+No, if PubNub recognizes that a UUID is present on a channel, it will not generate a second join event.
+
+Does a subscribe call generate an instant join event?
+
+No, there can be up to a 1-2 second delay between a subscribe call and the corresponding join event on the presence channel. But it is often triggered less than 1 second.
+
 # Leave event
 A leave event is fired when the user cleanly exits (unsubscribes) from the channel.
 
+Does a leave event trigger when a client disconnects from a channel?
+
+Not necessarily, since PubNub detects a leave event when an outstanding http request is closed (i.e. not when a connection is closed). To ensure a leave event triggers, the client can issue a new subscribe request just prior to disconnecting from the channel. In general, join and leave events work as follows:
+
+A join event triggers when the first subscribe http request completes (typically with timetoken 0) which returns immediately with the current timetoken.  Subscribing with timetoken > 1000 will block until the first message is received on that channel and then the join event triggers.
+PubNub servers don't always notice a network loss or other non-graceful disconnects, hence no leave event is fired. Instead, a timeout event is fired after the 320 second period is elapsed.
 
 # Time out event
 A timeout event is fired when a connection to a channel is severed and the subscriber has not been seen in 320 seconds (just over 5 minutes). This timeout interval can be customized using the heartbeat and heartbeat interval settings (SDK v3.6 or later).
