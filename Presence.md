@@ -15,6 +15,9 @@ By default, a user may trigger the following presence events against the channel
 * leave - A user unsubscribes from channel
 * timeout - A user unexpectedly loses connection from a channel (device power off, network interruption, etc)
 
+
+Also useful to detect dropped connection
+
 # Enabling Presence
 Presence can be enabled per key in your account dashboard. If presence is not enabled, an error message presence is not enabled for this subscribe key will be encountered when your app attempts to use a presence API.
 Presence is configured on a per key basis for all channels subscribed by clients in conjunction with that sub-key.
