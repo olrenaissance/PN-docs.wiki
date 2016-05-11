@@ -35,6 +35,12 @@ The default message queue (FIFO) size is 100 messages. Consequently, publishing 
 It is necessary to prevent yourself from getting a "Message Too Large" gateway response by ensuring you are not going to be sending too large of payloads on a per-message basis.
 
 
+## Webhooks
+You can do webhook with presence (see Presence section)
+
+
+
+
 # Subscribing channels
 
 ## Single channels
