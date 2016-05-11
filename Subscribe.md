@@ -58,6 +58,12 @@ Set restore:false. This will prevent old messages from being sent to a user that
 Include timestamps with published messages. Your application can ignore messages dating before a set delay.
 
 
+Is the order of messages in a channel always the same as the order of published messages?
+
+PubNub does not order messages and in general does not guarantee that they are stored or sent in the exact same order in which they are published. If your application requires messages to be processed in the same order they were published, it is recommended to add a counter/sequence field to the JSON message and use it to re-order messages when received.
+
+From a practical standpoint, as long as the publisher sends messages at a slower rate than the consumer can receive them, you can assume with reasonable confidence that messages will be kept in order. The above also applies to messages retrieved via History API.
+
 
 ## Webhooks
 You can do webhook with presence (see Presence section)
