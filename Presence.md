@@ -34,12 +34,22 @@ A timeout event is fired when a connection to a channel is severed and the subsc
 
 Note that sometimes connections are not closed cleanly, especially if there are internet connectivity issues when the browser or app is closed. In such cases, the subscription will time out within approximately 5 minutes and a timeout event will be fired instead of a leave event. And depending on the browser, closing a tab (rather than the browser) may not necessarily cause the user to unsubscribe from the channel and the connection is left open, until it times out.
 
-The default value for timeout is 320 seconds.
+The default value for timeout is 320 seconds. Can the timeout period for presence be adjusted at account level, per key or per channel????
 
 There is client specific support for custom timeout configuration. You can set the heartbeat and the heartbeat interval when the client/device instantiates the PubNub object.
 
-# Presence Announce Max Property
+# Configuring channel presence feature
+currently in the portal only
+
+The following options can be configured via the account portal (at the moment, this is done manually):
+
+presence_announce_max : maximum channel occupancy above which it switches to interval announcements
+presence_interval : When in interval announce mode, the number of seconds between announcements
+
+## Presence Announce Max Property
 There is a configurable property, Presence Announce Max, in the Presence panel in your account dashboard. This property is the occupancy threshold at which join, leave and timeout events are no longer fired as users subscribe and unsubscribe (or timeout) from channels. Instead, an occupancy count is sent every 10 seconds (the default setting for the Presence Interval property, which is also configurable in the Presence add-on panel in your account dashboard). However, if state is changed (via the state API), then a state-change event will ALWAYS be fired, regardless of this property's value and the current occupancy.
+
+## Presence interval
 
 
 # State-change event
