@@ -54,16 +54,50 @@ If a channel does not currently have any subscriber, the message is put in a cac
 To retain messages for a longer period of time in PubNub, you can subscribe to the Presence feature.
 
 ## Publishing to multiple channels
-When publishing to PubNub, your application can only publish to a single channel. Channel groups are only available for clients that need to subscribe to multiple channels. Similarly, you cannot publish to multiplexed channels.
+When publishing to PubNub, your application can only publish to a single channel. 
 
-# Naming your channels
+Channel groups are only available for clients that need to subscribe to multiple channels. 
 
+Similarly, you cannot publish to multiplexed channels.
 
+# Messages
 
-
-
+It is the application's responsibility to verify that message sizes are kept below the 32 KB size limit. We recommend to keep message sizes well below this limit to ensure sufficient headroom, since messages are URL-encoded prior to delivery. 
 
 Keeping your messages under 1.5KB in size will allow them to fit into a single TCP packet and will be delivered to PubNub instantaneously. This way you can optimize your message delivery. It cannot go any faster.
+
+# Channels
+
+## Channel names
+PubNub has very flexible naming conventions for channels. Channel names just have to be UTF-8 compatible. The only characters that are not valid to be used in a channel name are:
+
+* comma - ","
+* colon - ":"
+* period - "."
+* asterisk - "*"
+* slash - "/"
+* backslash - "\"
+* non-printable ASCII control characters, and
+* Unicode zero
+
+## Create hierarchies for your channels
+
+Instead of naming all your channels with a single string (channelA, channelB, etc), it might be a good design patter to introduce hierarchies in your channels. 
+
+We recommend to use "." to create a hierarchy in your channels. Currently PubNub accepts up to two "." per channel, so that you can create a hierarchy that is 3 level deep (such as: foo.bar.boo).
+
+For example, you can name your channels as follows. 
+
+     app.region1.david
+
+     app.region1.mary
+
+     app.region2.paul
+
+This can be very handy when your clients need to subscribe to some of your channels, but not all of them.
+
+
+
 
 
 
@@ -77,34 +111,10 @@ The recommendation is more like 10 to 12 per second per channel (upper end befor
 
 PubNub will handle as many messages as you through at it but typically subscribers can’t keep up. Because of this practical limitation, the size of our in-memory channel message queues (on the server side) are 100 messages. As messages are published they are sent to subscribers and added to this queue. As more messages come, older messages are pushed off the end of the queue. So if you publish 100 messages followed by another 100 a second later, the subscriber(s) will not be able to consume them fast enough and will miss messages. So you kind of get the effect you are asking for but it is not predictable or configurable.
 
-# Error codes
-
-It is the application's responsibility to verify that message sizes are kept below the 32 KB size limit. We recommend to keep message sizes well below this limit to ensure sufficient headroom, since messages are URL-encoded prior to delivery. 
 
 
 
 
 
-# Protocol supported
 
 
-# Publishing to channels
-
-### Single channels
-
-
-
-### Single channels with "structure"
-Instead of naming all your channels with a single string (channelA, channelB, etc), it might be a good design patter to introduce a pattern in your channel names. 
-
-We recommend to use "." to create a hierarchy in your channels. Currently PubNub accepts up to two "." per channel, so that you can create a hierarchy that is 3 level deep (such as: foo.bar.boo).
-
-For example, you can name your channels as follows. 
-
-     app.region1.david
-
-     app.region1.mary
-
-     app.region2.paul
-
-This can be very handy when your clients need to subscribe to some of your channels, but not all of them.
