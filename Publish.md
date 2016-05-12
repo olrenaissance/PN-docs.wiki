@@ -66,6 +66,10 @@ It is the application's responsibility to verify that message sizes are kept bel
 
 Keeping your messages under 1.5KB in size will allow them to fit into a single TCP packet and will be delivered to PubNub instantaneously. This way you can optimize your message delivery. It cannot go any faster.
 
+## PubSub v1
+
+## PubSub v2
+
 # Channels
 
 ## Channel names
