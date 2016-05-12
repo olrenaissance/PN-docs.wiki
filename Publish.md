@@ -1,5 +1,12 @@
 
 # Communication protocols
+At the core, PubNub is communication protocol agnostic.
+
+Currently PubNub primarily supports HTTP / HTTPS.
+ 
+We have developed a wrapper that you can implement on your client to communicate with PubNub if your client uses natively Websocket. 
+
+In the future, we might consider supporting additional protocols such as MQTT or CoAP in the future. Contact our support team if you have any specific request. 
 
 # Publishing messages to PubNub
 
@@ -17,6 +24,7 @@
 ### Responses
 PubNub returns a response with an HTTP Status Code.
 
+The most common codes include:
 * 200 – The call was successful. Refer to the detail usage by operation for more information on parsing the response.
 * 400 - The call was unsuccessful. At least one PubNub feature is not enabled for this Keyset. 
 * 403 – The call was unsuccessful, due to an issue with the Access Manager feature. Try again, without an auth URL parameter, or with a different auth URL parameter.
@@ -32,7 +40,13 @@ For example, a sample response from server [1,"Sent","14375189629170609"] contai
 * The second element is a string description of the success, which for 200 response codes will always be “Sent”.
 * The third element is the string Timetoken.
 
+Another sample response [0,"Message Too Large","13524237335750949"] that indicates that a message was rejected by PubNub, the message is deleted by PubNub and the following JSON structure is returned:
+     [code, message, timestamp]
+     
+
 ### Lifetime of a message in PubNub
+When PubNub does not acknowledge that the message was successfully published (any other response code than 200), it is deleted from PubNub.
+
 When a message is successfully published to PubNub (200 response code), it is immediately delivered to all the subscribers of the channel and deleted from PubNub. 
 
 If a channel does not currently have any subscriber, the message is put in a cache and is retained as long as it is among the most recent 100 messages published to this channel for a maximum duration of 5 minutes. After that the message is deleted from PubNub.
@@ -40,11 +54,19 @@ If a channel does not currently have any subscriber, the message is put in a cac
 To retain messages for a longer period of time in PubNub, you can subscribe to the Presence feature.
 
 ## Publishing to multiple channels
-
+When publishing to PubNub, your application can only publish to a single channel. Channel groups are only available for clients that need to subscribe to multiple channels. Similarly, you cannot publish to multiplexed channels.
 
 # Naming your channels
 
+
+
+
+
+
 Keeping your messages under 1.5KB in size will allow them to fit into a single TCP packet and will be delivered to PubNub instantaneously. This way you can optimize your message delivery. It cannot go any faster.
+
+
+
 
 # Publish rate
 Currently there is no limitation as how many messages a second a single client or all your clients can publish. 
@@ -59,18 +81,12 @@ PubNub will handle as many messages as you through at it but typically subscribe
 
 It is the application's responsibility to verify that message sizes are kept below the 32 KB size limit. We recommend to keep message sizes well below this limit to ensure sufficient headroom, since messages are URL-encoded prior to delivery. 
 
-When messages are sent successfully, the following JSON structure is returned: 
 
-     [code, message, timestamp]
-     [1,"Sent","13524237026825686"]
 
-Similarly, when messages are rejected by PubNub, the message is deleted by PubNub and the following JSON structure is returned:
 
-     [code, message, timestamp]
-     [0,"Message Too Large","13524237335750949"]
 
 # Protocol supported
-Currently PubNub supports HTTP / HTTPS only. We might consider supporting additional protocols such as MQTT or CoAP in the future.
+
 
 # Publishing to channels
 
@@ -92,6 +108,3 @@ For example, you can name your channels as follows.
      app.region2.paul
 
 This can be very handy when your clients need to subscribe to some of your channels, but not all of them.
-
-### Channel groups
-You can only publish to a specific channel. Channel groups are only used for subscription to multiple channels.
