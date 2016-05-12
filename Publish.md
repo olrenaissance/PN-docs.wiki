@@ -53,6 +53,9 @@ If a channel does not currently have any subscriber, the message is put in a cac
 
 To retain messages for a longer period of time in PubNub, you can subscribe to the Presence feature.
 
+WHEN MULTIPLEXED OR CHANNEL GROUPS - limit is 100 across all
+
+
 ## Publishing to multiple channels
 When publishing to PubNub, your application can only publish to a single channel. 
 
