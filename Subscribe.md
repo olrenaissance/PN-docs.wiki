@@ -195,3 +195,6 @@ Make sure the channel group has at least one channel added to it before subscrib
 
 Subscribing to a channel group with no channels will result in a 400 response code.
 Removing the last channel from a channel group will also result in a 400 response code.
+
+
+# Dumbing the queue
