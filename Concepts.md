@@ -23,10 +23,10 @@ PubNub counts both published and subscribed (sent and received) messages. In thi
 
 Other APIs that increment the message count are:
 
-history - one for each message fetched
-missed message catchup - one for each message fetched
-presence - one for each message sent (join, leave, timeout, state-change) and received (same scenario as publish/subscribe)
-mobile push notification - each push notification that is delivered is counted (unsuccessful attempts to deliver a push message are not counted)
+* History - one for each message fetched
+* Missed message catchup - one for each message fetched
+* Presence - one for each message sent (join, leave, timeout, state-change) and received (same scenario as publish/subscribe)
+* Mobile push notification - each push notification that is delivered is counted (unsuccessful attempts to deliver a push message are not counted)
 
 
 # Channel
