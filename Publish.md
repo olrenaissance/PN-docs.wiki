@@ -76,14 +76,21 @@ WHEN MULTIPLEXED OR CHANNEL GROUPS - limit is 100 across all
 
 
 ## Publishing to multiple channels
-A message can only be published on one single channel at a time. 
-If you want to publish the same message on different channels you need to make several publish calls to PubNub. Hence, you cannot publish to multiplexed channels using the PubNub publish call method.
+You can publish a message simultaneously to multiple channels! Simply enter your channels as a comma-delimited list under the property “channel,” and you’ll broadcast your message to each one. 
 
-Similarly, channel groups are only available for clients that need to subscribe to multiple channels. 
+However, channel groups are only available for clients that need to subscribe to multiple channels. 
 
 # Messages
 
+PubNub messages are packets of data that can contain any JSON serializable data, including: {Objects}, [Arrays], Numbers, and "Strings." String content can include any UTF-8 character, single-byte and multi-byte. Our maximum size for any single message is 32 kb. 
+
+The message doesn’t have to be formatted in JSON, but we recommend it, depending on which platform you’re on. It can be any object, as long as it’s serializable. Essentially, most people use JSON, and what is in that set of formatted data is up to you- those keys and values. 
+
+
+
 It is the application's responsibility to verify that message sizes are kept below the 32 KB size limit. We recommend to keep message sizes well below this limit to ensure sufficient headroom, since messages are URL-encoded prior to delivery. 
+
+It’s crucial that you do NOT stringify your JSON. PubNub will always escape, and unescape, for you. Simply publish your data as-is, and we take care of the rest.
 
 Keeping your messages under 1.5KB in size will allow them to fit into a single TCP packet and will be delivered to PubNub instantaneously. This way you can optimize your message delivery. It cannot go any faster.
 
@@ -92,6 +99,14 @@ Keeping your messages under 1.5KB in size will allow them to fit into a single T
 ## PubSub v2
 
 # Channels
+
+Channels are unique within a set of keys (the publish and subscribe keys). So channel blue for one set of pub/sub keys is not the same as a channel by the same name under a different key set. So you can’t publish a message on a channel under one key set and receive that message on that channel under another key set. To put it another way, a key set defines a namespace for channels.
+
+Channels are very lightweight and flexible. If you are familiar with common message queue servers like RabbitMQ or ActiveMQ, you might know that you have to declare topics, subjects, and queues for channels before you use them, or you might have to initialize queues with certain properties to tailor how it works. With PubNub, channels exist merely by using them. Just publish or subscribe to a channel name and nothing more.
+
+And, use as many channels as your app requires. There is no additional charge for the number of channels you use. But, you should use them in a way that makes the most sense for your use case. We will be discussing different use cases that leverage channels for different purposes.
+
+And finally, a channel is just a channel. What you use it for is completely up to your application’s requirements. For example, a channel might be used for 1 to 1 private chat, many to many group chat, 1 to many broadcasting, or many to 1 fan-in data collection. And a channel that is being used for private chat can suddenly be used for group chat. It is just up to you to allow more users to start subscribing and publishing to that channel. So channels are just blank communication devices for which you determine the actual usage.
 
 ## Channel names
 PubNub has very flexible naming conventions for channels. Channel names just have to be UTF-8 compatible. The only characters that are not valid to be used in a channel name are:
