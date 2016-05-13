@@ -10,7 +10,26 @@ In the future, we might consider supporting additional protocols such as MQTT or
 
 # Publishing messages to PubNub
 
+## Initializing PubNub
+The first thing you need to do before performing any PubNub action is instantiate (initialize, create) the PubNub object:
+
+     var pubnub = PUBUNB({
+        publish_key: ”pub-key”, 
+        subscribe_key: ”sub-key”
+    });
+
+Here, you enter your Publish and Subscribe keys as arguments when creating the PubNub object. Later, as we cover more advanced features, we will discuss the additional, optional parameters that you can manipulate.
+
+This object provides a means to publish, subscribe, get history, check presence and all the other functionality you might want to implement using PubNub APIs.. 
+
+
 ## Publishing to a channel
+
+    pubnub.publish({
+        channel: ”red”, 
+        message: ”Hello there.”, 
+    });
+
 
 ### Parameters
 
