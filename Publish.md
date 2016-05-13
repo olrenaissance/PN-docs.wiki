@@ -57,11 +57,10 @@ WHEN MULTIPLEXED OR CHANNEL GROUPS - limit is 100 across all
 
 
 ## Publishing to multiple channels
-When publishing to PubNub, your application can only publish to a single channel. 
+A message can only be published on one single channel at a time. 
+If you want to publish the same message on different channels you need to make several publish calls to PubNub. Hence, you cannot publish to multiplexed channels using the PubNub publish call method.
 
-Channel groups are only available for clients that need to subscribe to multiple channels. 
-
-Similarly, you cannot publish to multiplexed channels.
+Similarly, channel groups are only available for clients that need to subscribe to multiple channels. 
 
 # Messages
 
