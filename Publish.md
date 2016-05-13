@@ -101,6 +101,7 @@ The current, first generation PubNub publish/subscribe API is a REST API for han
 For the next-gen publish/subscribe infrastructure it will be desirable to pass meta-data with the user-supplied pure payload. The V2 pub-sub API will require a minimal envelope per message. Some API functions will also require a minimal transactional envelope.
 
 https://github.com/pubnub/pubnub-docs/blob/master/components/pubsub/design/v2-messages.asciidoc
+https://github.com/pubnub/pubnub-docs/blob/master/components/pubsub/design/v2_pubsub.asciidoc
 
 
 # Channels
