@@ -17,75 +17,7 @@ PubNub is also supporting the full RFC 6455 Support for [PubNub WebSocket](https
 
 https://www.pubnub.com/blog/2013-09-20-how-pubnub-takes-websockets-to-the-next-level/
 
-# Subscribing 
-
-What’s the maximum number of messages I can receive?
-There is no limitation in the number of messages an application subscribing to a channel can receive, and there is and no limitation either in the bandwidth available for this application to retrieve the data.
-
-Is there a limit to the number of channels my application can subscribe to?
-There is no limit in the number of channels your application can subscribe to. Any application can subscribe to as many channels as needed.
-
-What happens if no application is subscribing to data being published?
-Data published to a channel is placed in a FIFO message queue (First In, First Out). The size of the queue is 100 messages. If publishing passes 100 messages, older messages overflowing the queue are discarded.
-To avoid loss of data resulting from channel management, we recommend the use the Storage and Playback add-on. For details on storage, see Section 2.3 Data storage.
-
-The channel's in-memory message queue is a temporary cache that holds onto messages for up to 5 minutes and is limited to 100 messages (the most recent 100 messages). But if messages are published at a fast rate, then messages can be pushed off the queue and not be available prior to 5 minutes period.
-
-What happens if a device subscribing to a channel gets abruptly disconnected?
-PubNub provides an auto-reconnect message catch up mechanism.
-After a subscribed client has experienced a network disconnect (e.g. a mobile device lost cellular or Wifi signal), it is automatically reconnected to PubNub Data Stream Network when it comes back online. Messages published during the period of disconnect are delivered instantly to the subscribing client. If more than 100 messages were published during the disconnect, only the last 100 messages are delivered.
-
-PubNub service includes an auto-reconnect message catch up mechanism to ensure that published messages are not lost.
-A subscribed client that experiences a network disconnect (e.g. a mobile device losing signal or switching from 3G to/from WiFi), is automatically reconnected to PubNub. Any messages published during the period of disconnect are delivered instantly to the subscribed client. 
-
-The default message queue (FIFO) size is 100 messages. Consequently, publishing past 100 messages inevitably results in older messages overflowing the queue and getting discarded.
-It is necessary to prevent yourself from getting a "Message Too Large" gateway response by ensuring you are not going to be sending too large of payloads on a per-message basis.
-
-What are the implications of subscribing to the same channel as the one I'm publishing messages to?
-
-Everyone connected to a channel will always receive all published messages regardless of who published them. Often, building an app with a single channel per room of users is the best way. To decipher the message publisher, you can include a sender_id key/value with each message.
-
-When a message is received the value of sender_id key can be inspected to see if the message came from the subscriber - if so, then the message can be ignored by that subscriber (the publisher of the message).
-
-Note: there is no requirement for a client to subscribe to a channel in order to publish on that channel.
-
-
-My application users log on, log off and then later log on again. How do I discard queued messages from the old session?
-
-There are two solutions to address this:
-
-Set restore:false. This will prevent old messages from being sent to a user that logged off and back on again.
-Include timestamps with published messages. Your application can ignore messages dating before a set delay.
-
-
-Is the order of messages in a channel always the same as the order of published messages?
-
-PubNub does not order messages and in general does not guarantee that they are stored or sent in the exact same order in which they are published. If your application requires messages to be processed in the same order they were published, it is recommended to add a counter/sequence field to the JSON message and use it to re-order messages when received.
-
-From a practical standpoint, as long as the publisher sends messages at a slower rate than the consumer can receive them, you can assume with reasonable confidence that messages will be kept in order. The above also applies to messages retrieved via History API.
-
-Are published messages guaranteed to be delivered to subscribers?
-
-PubNub is not a guaranteed message delivery service, though we want to provide as much information as possible. For example, a Sent status code returned to the message publisher still does not guarantee that the message is delivered but it does mean that the PubNub network has received the message and has already sent it along to all currently connected subscribers.
-
-However, there is no way to guarantee that the network connection between the subscribers and PubNub has not been interrupted. We are incrementally adding automatic features which will improve deliverability but the QoS of the last mile of connectivity is not within PubNub's control.
-
-Subscribers with troubled connections or that were offline by intention can still retrieve missed messages.
-
-Why does my application keep receiving blank messages from PubNub through the REST API even when there is no data?
-
-PubNub sends back an empty keep-alive message (and a time token relative to the last message received from a client) at a certain rate. These messages do not count toward your message usage. You will only see these empty messages (which you can ignore) when using the REST API. You will not see those messages when using the PubNub client SDKs.
-
-
-
-## Simultaneous connections
-How many simultaneous connections can a connected client maintain with the PubNub server?
-
-You can open as many connections to PubNub as your client will permit (varies with platform: web/browser, server, mobile device, embedded) but you really only need to open one connection and use our Stream Controller add-on (Channel Groups and Multiplexing) to subscribe to many different channels at the same time.
-
-
-
-
+# Catch up mechanism 
 ## Auto reconnect and catch up mechanism
 
 Can I rely on PubNub's in-memory queuing mechanism to backfill historical messages?
@@ -104,18 +36,77 @@ PubNub caches up to 100 published messages in-memory. When a new client subscrib
 
 However, historical message durability depends on the memory management status of the cluster you connect to.
 
-## Webhooks
-You can do webhook with presence (see Presence section)
+What happens if no application is subscribing to data being published?
+Data published to a channel is placed in a FIFO message queue (First In, First Out). The size of the queue is 100 messages. If publishing passes 100 messages, older messages overflowing the queue are discarded.
+To avoid loss of data resulting from channel management, we recommend the use the Storage and Playback add-on. For details on storage, see Section 2.3 Data storage.
+
+The channel's in-memory message queue is a temporary cache that holds onto messages for up to 5 minutes and is limited to 100 messages (the most recent 100 messages). But if messages are published at a fast rate, then messages can be pushed off the queue and not be available prior to 5 minutes period.
+
+What happens if a device subscribing to a channel gets abruptly disconnected?
+PubNub provides an auto-reconnect message catch up mechanism.
+After a subscribed client has experienced a network disconnect (e.g. a mobile device lost cellular or Wifi signal), it is automatically reconnected to PubNub Data Stream Network when it comes back online. Messages published during the period of disconnect are delivered instantly to the subscribing client. If more than 100 messages were published during the disconnect, only the last 100 messages are delivered.
+
+PubNub service includes an auto-reconnect message catch up mechanism to ensure that published messages are not lost.
+A subscribed client that experiences a network disconnect (e.g. a mobile device losing signal or switching from 3G to/from WiFi), is automatically reconnected to PubNub. Any messages published during the period of disconnect are delivered instantly to the subscribed client. 
+
+The default message queue (FIFO) size is 100 messages. Consequently, publishing past 100 messages inevitably results in older messages overflowing the queue and getting discarded.
+It is necessary to prevent yourself from getting a "Message Too Large" gateway response by ensuring you are not going to be sending too large of payloads on a per-message basis.
+
+## Dumbing the queue
+My application users log on, log off and then later log on again. How do I discard queued messages from the old session?
+
+There are two solutions to address this:
+
+Set restore:false. This will prevent old messages from being sent to a user that logged off and back on again.
+Include timestamps with published messages. Your application can ignore messages dating before a set delay.
 
 
+# Subscribe rate
+There is no limitation in the number of messages an application subscribing to a channel can receive, and there is and no limitation either in the bandwidth available for this application to retrieve the data.
+
+Similarly, there is no limit in the number of channels your application can subscribe to. Any application can subscribe to as many channels as needed.
+
+## Simultaneous connections
+How many simultaneous connections can a connected client maintain with the PubNub server?
+
+You can open as many connections to PubNub as your client will permit (varies with platform: web/browser, server, mobile device, embedded) but you really only need to open one connection and use our Stream Controller add-on (Channel Groups and Multiplexing) to subscribe to many different channels at the same time.
+
+# Subscribing to PubNub
+
+## Subscribing to a single channel
+
+### Message order
+Is the order of messages in a channel always the same as the order of published messages?
+
+PubNub does not order messages and in general does not guarantee that they are stored or sent in the exact same order in which they are published. If your application requires messages to be processed in the same order they were published, it is recommended to add a counter/sequence field to the JSON message and use it to re-order messages when received.
+
+From a practical standpoint, as long as the publisher sends messages at a slower rate than the consumer can receive them, you can assume with reasonable confidence that messages will be kept in order. The above also applies to messages retrieved via History API.
+
+### Delivery guarantee
+Are published messages guaranteed to be delivered to subscribers?
+
+PubNub is not a guaranteed message delivery service, though we want to provide as much information as possible. For example, a Sent status code returned to the message publisher still does not guarantee that the message is delivered but it does mean that the PubNub network has received the message and has already sent it along to all currently connected subscribers.
+
+However, there is no way to guarantee that the network connection between the subscribers and PubNub has not been interrupted. We are incrementally adding automatic features which will improve deliverability but the QoS of the last mile of connectivity is not within PubNub's control.
+
+Subscribers with troubled connections or that were offline by intention can still retrieve missed messages.
+
+### Maintaining connection alive
+Why does my application keep receiving blank messages from PubNub through the REST API even when there is no data?
+
+PubNub sends back an empty keep-alive message (and a time token relative to the last message received from a client) at a certain rate. These messages do not count toward your message usage. You will only see these empty messages (which you can ignore) when using the REST API. You will not see those messages when using the PubNub client SDKs.
+
+### Subscribing to a channel you publish to
+What are the implications of subscribing to the same channel as the one I'm publishing messages to?
+
+Everyone connected to a channel will always receive all published messages regardless of who published them. Often, building an app with a single channel per room of users is the best way. To decipher the message publisher, you can include a sender_id key/value with each message.
+
+When a message is received the value of sender_id key can be inspected to see if the message came from the subscriber - if so, then the message can be ignored by that subscriber (the publisher of the message).
+
+Note: there is no requirement for a client to subscribe to a channel in order to publish on that channel.
 
 
-# Subscribing channels
-
-## Single channels
-
-
-## Multiplexed channels
+## Subscribing to multiple channels 
 With channel multiplexing, a client can subscribe to many channels via a single socket connection and receive messages from all subscribed channels which is automatically managed by PubNub on the server.
 
 Can channel multiplexing invoke a callback per channel?
@@ -133,8 +124,36 @@ Yes! All the client needs to do is subscribe to the channel group, and as channe
 ### Subscribing to duplicate channels
 You are subscribing to two channels group that have a channel in common, will you receive the message from the channel that is is in common twice ? -A: No, The server response won't duplicate a message in any case, The HTTP response will include the message in the first channel group you are subscribing to. Consequently you will be able to receive the message only in the message callback linked to the first subscribe method of the channel group
 
+## Subscribing to a channel groups
+Channel Groups allows PubNub developers to bundle thousands of channels into a group that can be identified by name. These Channel Groups can then be subscribed to, receiving data from the many backend-channels the channel group contains.
 
-## Wildcards
+any keys created does not have a limit on the number of channel groups that can be created
+
+Subscribe to a channel group the same way as a single channel
+
+Each client connection (instance of the PubNub object) can subscribe to a total of 10 channel groups. 
+
+Channel Groups is a new feature that is part of the Stream Controller add-on. Channel groups is a new way to subscribe to multiple channels with a single connection (multiplexing). You can still use multiplexing but you may know that it is limited to about 100 channels per connection.
+
+With channel groups, you can add up to 2000 channels to a single channel group and you can subscribe to a total of 10 channel groups for a grand total of 20,000 channels.
+
+The list of channels in a channel group is maintained on the server instead of the client and channels can be added or removed by the client or the server on all of the clients' behalf (all clients that have subscribed to the channel group).
+
+When building with channel-groups, you may create an unlimited number of these uniquely named channel groups, each with up to 2000 channels in them. Up to 10 channel groups may be subscribed to per PubNub instance. 
+
+A Channel Group can be visible by multiple users, just like any channel.
+
+Create a channel group
+Add a channel to a channel group
+Remove a channel to a channel group
+
+
+Make sure the channel group has at least one channel added to it before subscribing to the channel.
+
+Subscribing to a channel group with no channels will result in a 400 response code.
+Removing the last channel from a channel group will also result in a 400 response code.
+
+## Subscribing to channels with a wildcard
 Yes, currently you can have up to three levels deep with your channel segment hierarchies: a.b.c
 
 Valid wildcard channel names:
@@ -167,34 +186,9 @@ If you do attempt to publish to channel names with more than three segments (mor
 
 Once enabled, developers MUST use .* to denote a wildcard subscription. Implicitly, a * at the end of channel names will NOT get translated to .* and will result in a subscribe error.
 
-## Channel Groups
-Channel Groups allows PubNub developers to bundle thousands of channels into a group that can be identified by name. These Channel Groups can then be subscribed to, receiving data from the many backend-channels the channel group contains.
 
-any keys created does not have a limit on the number of channel groups that can be created
-
-Subscribe to a channel group the same way as a single channel
-
-Each client connection (instance of the PubNub object) can subscribe to a total of 10 channel groups. 
-
-Channel Groups is a new feature that is part of the Stream Controller add-on. Channel groups is a new way to subscribe to multiple channels with a single connection (multiplexing). You can still use multiplexing but you may know that it is limited to about 100 channels per connection.
-
-With channel groups, you can add up to 2000 channels to a single channel group and you can subscribe to a total of 10 channel groups for a grand total of 20,000 channels.
-
-The list of channels in a channel group is maintained on the server instead of the client and channels can be added or removed by the client or the server on all of the clients' behalf (all clients that have subscribed to the channel group).
-
-When building with channel-groups, you may create an unlimited number of these uniquely named channel groups, each with up to 2000 channels in them. Up to 10 channel groups may be subscribed to per PubNub instance. 
-
-A Channel Group can be visible by multiple users, just like any channel.
-
-Create a channel group
-Add a channel to a channel group
-Remove a channel to a channel group
+## Subscribing with a filter
 
 
-Make sure the channel group has at least one channel added to it before subscribing to the channel.
-
-Subscribing to a channel group with no channels will result in a 400 response code.
-Removing the last channel from a channel group will also result in a 400 response code.
-
-
-# Dumbing the queue
+## Webhooks
+You can do webhook with presence (see Presence section)
