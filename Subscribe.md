@@ -1,41 +1,57 @@
-This function causes the client to create an open TCP socket to PubNub and begin listening for messages on one or several channels. To subscribe to channels the client must send the Subscribe key that is associated to the Publish key used for publishing messages on these channels.
+To receive messages from PubNub, a client has to subscribe to channels.
 
-By default a newly subscribed client will only receive messages published to the channel after the subscribe() call completes.
+When subscribing to a channel, the client creates an open TCP socket to PubNub and begins listening for messages on this channel. To subscribe to channels the client must send the Subscribe key that is associated to the Publish key used for publishing messages on these channels.
 
-A client does not have to subscribe to a channel in order to publish on that channel.
+By default a newly subscribed client will only receive messages published to the channel after the subscribe call completes.
+
+Keep in mind that subscribing and publishing to a channel are unrelated actions, and that a client does not have to subscribe to a channel in order to publish on that channel.
 
 # Protocol
 
-When it comes to subscribing to messages, PubNub is protocol agnostic. With PubNub you can use various protocols on your client to subscribe to messages, such as polling, long polling, http streaming, and WebSocket.
+When a client subscribes to PubNub, it basically registers to PubNub and awaits any new, incoming messages to be pushed.
 
-HTTP Long-polling is a technique used to push updates to a web client. A connection is held open between the web client and the web server so that when the server has new information it can push it to the client. That connection is then closed. A new connection is then established between the client and the server and then wait for another update from the server.
+All it comes to subscribing to messages, PubNub is protocol agnostic. With PubNub you can use various protocols on your client to subscribe to messages.
 
-HTTP Streaming is a similar technique but instead of closing the connection after an update is received the connection is maintained. This is a truly persistent connection that will only drop due to network problems or through user action e.g. navigating away from a web page.
+To push any new message to a client, PubNub implements HTTP long polling.
 
-HTTP Streaming appears to be a much better approach for delivering a true real-time web experience so why would anybody choose to use long-polling?
+When a client subscribes to PubNub, it simply opens an HTTP connection to PubNub and states the channel that it wants to receive messages from.
+
+When a new message is delivered to PubNub on this channel, it is routed internally to the closest subscribe node and pushed to the client instantaneously. This mechanism guarantees that a message is delivered with the lowest latency (i.e. as fast as possible) to the client.
+
+The HTTP connection is maintained by PubNub for a specified time period (timeout) as long as no new message is pushed to the client. When a message is pushed by PubNub or when the connection timeouts, the connection is closed by PubNub.
+
+The connection can also be closed by the client by unsubscribing to PubNub if the client is no longer interested in receiving new messages, or when the connection is dropped due to network problems from the client (e.g. no / bad coverage)
+
+In all cases, it is up to the client to establish a new HTTP connection to subscribe to PubNub again.
 
 PubNub is also supporting the full RFC 6455 Support for [PubNub WebSocket](https://github.com/pubnub/pubnub-api/tree/master/websocket). PubNub WebSockets enables any browser (modern or not) to support the HTML5 WebSocket standard APIs. Use the WebSocket Client Directly in your browser. 
 
 https://www.pubnub.com/blog/2013-09-20-how-pubnub-takes-websockets-to-the-next-level/
 
 # Catch up mechanism 
-## Auto reconnect and catch up mechanism
+
+## Auto-reconnect
+PubNub has implemented in all its SDKs an auto-reconnect feature. 
+What happens if a device subscribing to a channel gets abruptly disconnected?
+PubNub provides an auto-reconnect message catch up mechanism.
+After a subscribed client has experienced a network disconnect (e.g. losing signal when driving through a tunnel, switching from WiFi to cellular, from one cell tower to another, etc.), it is automatically reconnected to PubNub when it comes back online. Messages published during the period of disconnect are delivered instantly to the subscribing client within the limit of the catch-up mechanism.
+
+If you have chosen to develop your own client, you will have to implement an auto-reconnect mechanism for your devices.
+
+## Message queue in PubNub
+The default message queue (FIFO) size is 100 messages. Consequently, publishing past 100 messages inevitably results in older messages overflowing the queue and getting discarded.
+It is necessary to prevent yourself from getting a "Message Too Large" gateway response by ensuring you are not going to be sending too large of payloads on a per-message basis.
 
 Can I rely on PubNub's in-memory queuing mechanism to backfill historical messages?
 
 PubNub's auto-reconnect and catchup mechanism is designed to handle brief network interruptions (e.g. driving through a tunnel, switching from WiFi to cellular, from one cell tower to another, etc.). That mechanism is effective whereby a resuming subscribe is able to deliver published messages that were missed during a dropped network connection.
 
-The subscribe in-memory queue is volatile and serves as a high-performance message cache utilizing optimized system resources and subject to garbage collection cycles (5 to 20 minute garbage collection cycle). Hence, it cannot be used for long-term catchup purposes.
+The subscribe in-memory queue is volatile and serves as a high-performance message cache utilizing optimized system resources and subject to garbage collection cycles (usually 5 minute garbage collection cycle). Hence, it cannot be used for long-term catchup purposes.
 
 The default message queue (FIFO) size is 100 messages. Consequently, publishing past 100 messages inevitably results in older messages overflowing the queue and getting discarded. This should be kept in mind as another constraint of the in-memory queue in situations involving a fast publish scenario. If you had published more than 100 messages since the subscriber went offline you would lose messages that fell off that queue upon resuming the connection. 
 
-To guarantee message availability via access to historical messages, we always suggest using the history API which works in tandem with an enabled Storage/Replay feature.
+To guarantee message availability via access to historical messages, we always suggest to enable the Storage and Playback feature for your application.
 
-How can I access messages published to a channel prior to subscribing with a client?
-
-PubNub caches up to 100 published messages in-memory. When a new client subscribes, it will by default only deliver messages that occur after the subscribe happens, even if there are existing messages in the cache. You can retrieve in-memory cached messages for a new connection by subscribing with an older TimeToken, typically for up to 5 minutes from the time messages were published.
-
-However, historical message durability depends on the memory management status of the cluster you connect to.
 
 What happens if no application is subscribing to data being published?
 Data published to a channel is placed in a FIFO message queue (First In, First Out). The size of the queue is 100 messages. If publishing passes 100 messages, older messages overflowing the queue are discarded.
@@ -43,15 +59,14 @@ To avoid loss of data resulting from channel management, we recommend the use th
 
 The channel's in-memory message queue is a temporary cache that holds onto messages for up to 5 minutes and is limited to 100 messages (the most recent 100 messages). But if messages are published at a fast rate, then messages can be pushed off the queue and not be available prior to 5 minutes period.
 
-What happens if a device subscribing to a channel gets abruptly disconnected?
-PubNub provides an auto-reconnect message catch up mechanism.
-After a subscribed client has experienced a network disconnect (e.g. a mobile device lost cellular or Wifi signal), it is automatically reconnected to PubNub Data Stream Network when it comes back online. Messages published during the period of disconnect are delivered instantly to the subscribing client. If more than 100 messages were published during the disconnect, only the last 100 messages are delivered.
 
-PubNub service includes an auto-reconnect message catch up mechanism to ensure that published messages are not lost.
-A subscribed client that experiences a network disconnect (e.g. a mobile device losing signal or switching from 3G to/from WiFi), is automatically reconnected to PubNub. Any messages published during the period of disconnect are delivered instantly to the subscribed client. 
+## Subscribing to past messages
+It is possible to subscribe to messages published to PubNub _before_ the subscribe happened.
 
-The default message queue (FIFO) size is 100 messages. Consequently, publishing past 100 messages inevitably results in older messages overflowing the queue and getting discarded.
-It is necessary to prevent yourself from getting a "Message Too Large" gateway response by ensuring you are not going to be sending too large of payloads on a per-message basis.
+For that, it suffices to subscribe with an older TimeToken, typically for up to 5 minutes from the time messages were published. PubNub will pushed messages still available in the queue that have a TimeToken equal or greater than the TimeToken you passed. 
+
+If you want to guarantee that messages from before you subscribe are available to your subscribing clients, we recommend you enable the Storage and Playback feature for your application.
+
 
 ## Dumbing the queue
 My application users log on, log off and then later log on again. How do I discard queued messages from the old session?
@@ -67,10 +82,7 @@ There is no limitation in the number of messages an application subscribing to a
 
 Similarly, there is no limit in the number of channels your application can subscribe to. Any application can subscribe to as many channels as needed.
 
-## Simultaneous connections
-How many simultaneous connections can a connected client maintain with the PubNub server?
-
-You can open as many connections to PubNub as your client will permit (varies with platform: web/browser, server, mobile device, embedded) but you really only need to open one connection and use our Stream Controller add-on (Channel Groups and Multiplexing) to subscribe to many different channels at the same time.
+You can open as many connections to PubNub as your client will permit (This varies with platform: web/browser, server, mobile device, embedded) but you really only need to open one connection and use Channel Groups and Multiplexed channels to subscribe to many different channels at the same time.
 
 # Subscribing to PubNub
 
@@ -192,4 +204,4 @@ Once enabled, developers MUST use .* to denote a wildcard subscription. Implicit
 
 
 ## Webhooks
-You can do webhook with presence (see Presence section)
+Currently, PubNub allows webhooks when using Presence and Access Manager.
