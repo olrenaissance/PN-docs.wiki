@@ -76,9 +76,9 @@ WHEN MULTIPLEXED OR CHANNEL GROUPS - limit is 100 across all
 
 
 ## Publishing to multiple channels
-You can publish a message simultaneously to multiple channels! Simply enter your channels as a comma-delimited list under the property “channel,” and you’ll broadcast your message to each one. 
+A message can only be published on one single channel at a time. If you want to publish the same message on different channels you need to make several publish calls to PubNub. Hence, you cannot publish to multiplexed channels using the PubNub publish call method.
 
-However, channel groups are only available for clients that need to subscribe to multiple channels. 
+Similarly, channel groups are only available for clients that need to subscribe to multiple channels.
 
 # Messages
 
