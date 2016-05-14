@@ -1,7 +1,8 @@
-This function causes the client to create an open TCP socket to the PubNub Real-Time Network and begin listening for messages on a specified channel. To subscribe to a channel the client must send the appropriate subscribe_key at initialization.
+This function causes the client to create an open TCP socket to PubNub and begin listening for messages on one or several channels. To subscribe to channels the client must send the Subscribe key that is associated to the Publish key used for publishing messages on these channels.
+
 By default a newly subscribed client will only receive messages published to the channel after the subscribe() call completes.
 
-a client does not have to subscribe to a channel in order to publish on that channel.
+A client does not have to subscribe to a channel in order to publish on that channel.
 
 # Protocol
 
