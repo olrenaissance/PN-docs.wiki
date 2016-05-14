@@ -28,6 +28,35 @@ PubNub is also supporting the full RFC 6455 Support for [PubNub WebSocket](https
 
 https://www.pubnub.com/blog/2013-09-20-how-pubnub-takes-websockets-to-the-next-level/
 
+# Subscribing to channels
+
+## Parameters
+* sub_key - Your PubNub Subscribe API Key
+* channel - The channel name(s) you are subscribing to. Verify that channels are comprised of valid characters. You may subscribe to mulitple channels using a comma seperator. If subscribing to no channels (only channel groups), use a comma char (,) as a placeholder. You may subscribe to channels, channels & channel groups, or just channel groups.
+* callback - JSONP callback name, or 0 if none.
+* timetoken - 0 (zero) for the initial subscribe, or a valid timetoken if resuming / continuing / fast-forwarding from a previous subscribe flow.
+* channel-group - Channel group name(s) to subscribe to. If subscribing to more than one channel group, use a comma separator between channel group names. You may subscribe to channels, channels & channel groups, or just channel groups.
+* state - When state is set, this value is an object with root keys associated with each channel you are setting are setting state for. You must be subscribed to a channel to set state for it. (Refer to the get/set state sections)
+* heartbeat - If heartbeat is set, send this parameter with the heartbeat value. (Refer to the heartbeat section)
+* auth - string (optional) - If the channel / channel group is protected by PAM, auth must be passed with a key which is authorized to read from the channel.
+
+## Responses
+Successful responses (200) return a three-element array:
+* Array Element 0 - Array - An array consisting of messages.
+* Array Element 1 - String - The next timetoken to connect with.
+*Array Element 2 - String - A CSV (not array) of the channels associated, in order, with the messages in array element 0. If the is an empty heartbeat response, or an empty initial timetoken 0 response, or you are only subscribed to a single channel or channel group, this element will not be returned.
+* Array Element 3 - String -When subscribed to one or more channel groups, array element 3 appears. It is a CSV (not array) of the “real channel” name associated with the channel group name.
+
+If you are subscribed to a channel group named myCG, and you receive a message on myCG from a member channel named myCH, array element 2 will contain “myCG”, and the corresponding entry in element 3 will be “myCH”.
+
+When subscribing to both channels and channel groups, the corresponding entry for an non-CG member channel will be identical to that of the entry for it element 2.
+
+In the event of an error, you will receive a non-200 HTTP status code. Depending on the error, you may or may not have a parseable array returned.
+
+Common HTTP Status Codes should be expected. In the event of a non-Common HTTP Status Code and/or unparseable JSON, assume an error, fire your error callback with as much information as possible, wait 1 second, and retry the failed request indefinitely.
+
+It is critical to design your subscribe logic to be durable and always retry. Although it should try indefinately, since its calling the error callback on each failure, the developer will be able to unsubscribe from the channel(s) if needed.
+
 # Catch up mechanism 
 
 ## Auto-reconnect
