@@ -8,7 +8,7 @@ The implementation of PubNub relies on a very small number of key concepts.
 
 # Message
 In PubNub, a message is comprised of a data payload and the name of the channel it is published to. It can contain any native types (Booleans, Strings, Numbers, Arrays) or Objects.
-To be published to PubNub, it has to be in a [Serialized format](https://en.wikipedia.org/wiki/Comparison_of_data_serialization_formats) (e.g. JSON, Protocol Buffer, YAML, XML, etc).
+To be published to PubNub, it has to be in a [serialized format](https://en.wikipedia.org/wiki/Comparison_of_data_serialization_formats) (e.g. JSON, Protocol Buffer, YAML, XML, etc.).
 
 
 PubNub messages must have a maximum size of 32 KB. This includes both the data payload and the channel. The message size is calculated after all URL encoding and JSON serialization has occurred. Depending on your data, this could add > 4X the original message size.
