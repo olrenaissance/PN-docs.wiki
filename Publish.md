@@ -68,7 +68,7 @@ When PubNub does not acknowledge that the message was successfully published (an
 
 When a message is successfully published to PubNub (200 response code), it is immediately delivered to all the subscribers of the channel and deleted from PubNub. 
 
-If a channel does not currently have any subscriber, the message is put in a cache and is retained as long as it is among the most recent 100 messages published to this channel for a maximum duration of 5 minutes. After that the message is deleted from PubNub.
+If a channel or a channel group does not currently have any subscriber, the message is put in a cache and is retained as long as it is among the most recent 100 messages published to this channel for a maximum duration of 5 minutes. After that the message is deleted from PubNub.
 
 To retain messages for a longer period of time in PubNub, you can subscribe to the Presence feature.
 
