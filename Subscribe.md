@@ -30,6 +30,9 @@ https://www.pubnub.com/blog/2013-09-20-how-pubnub-takes-websockets-to-the-next-l
 
 # Subscribing to channels
 
+     GET method
+     /subscribe/{sub_key}/{channel}/{callback}/{timetoken}{?state,heartbeat}
+
 ## Parameters
 * sub_key - Your PubNub Subscribe API Key
 * channel - The channel name(s) you are subscribing to. Verify that channels are comprised of valid characters. You may subscribe to mulitple channels using a comma seperator. If subscribing to no channels (only channel groups), use a comma char (,) as a placeholder. You may subscribe to channels, channels & channel groups, or just channel groups.
@@ -55,7 +58,7 @@ In the event of an error, you will receive a non-200 HTTP status code. Depending
 
 Common HTTP Status Codes should be expected. In the event of a non-Common HTTP Status Code and/or unparseable JSON, assume an error, fire your error callback with as much information as possible, wait 1 second, and retry the failed request indefinitely.
 
-It is critical to design your subscribe logic to be durable and always retry. Although it should try indefinately, since its calling the error callback on each failure, the developer will be able to unsubscribe from the channel(s) if needed.
+It is critical to design your subscribe logic to be durable and always retry. Although it should try indefinitely, since its calling the error callback on each failure, the developer will be able to unsubscribe from the channel(s) if needed.
 
 # Catch up mechanism 
 
