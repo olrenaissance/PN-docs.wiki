@@ -1,35 +1,23 @@
 
 # Communication protocols
-At the core, PubNub is communication protocol agnostic.
+At the core, PubNub is communication protocol agnostic. PubNub can provide the same latency and reliability for pub/sub communication over its network irrespective of the communication protocol used to publish and receives messages.
 
-Currently PubNub primarily supports HTTP / HTTPS.
- 
-We have developed a wrapper that you can implement on your client to communicate with PubNub if your client uses natively Websocket. 
+Currently PubNub primarily supports HTTP and HTTPS as the core application level protocol, and any call to PubNub to publish or subscribe to PubNub is performed over PubNub REST API.
 
 In the future, we might consider supporting additional protocols such as MQTT or CoAP in the future. Contact our support team if you have any specific request. 
 
+Also, on the subscribe side, messages are pushed to clients using the long-polling mechanism implemented over HTTP or HTTPS.
+But we have developed a wrapper that you can implement on your client to communicate with PubNub if your client uses natively Websocket.
+  
+Messages published to PubNub must be in a serialized format (e.g. JSON, Protocol Buffer, YAML, XML, etc.).
+All Responses from PubNub are encoded in JSON.
+ 
 # Publishing messages to PubNub
-
-## Initializing PubNub
-The first thing you need to do before performing any PubNub action is instantiate (initialize, create) the PubNub object:
-
-     var pubnub = PUBUNB({
-        publish_key: ”pub-key”, 
-        subscribe_key: ”sub-key”
-    });
-
-Here, you enter your Publish and Subscribe keys as arguments when creating the PubNub object. Later, as we cover more advanced features, we will discuss the additional, optional parameters that you can manipulate.
-
-This object provides a means to publish, subscribe, get history, check presence and all the other functionality you might want to implement using PubNub APIs.. 
-
 
 ## Publishing to a channel
 
-    pubnub.publish({
-        channel: ”red”, 
-        message: ”Hello there.”, 
-    });
-
+     GET method
+     /publish/{pub_key}/{sub_key}/0/{channel}/{callback}/{payload}{?store}
 
 ### Parameters
 
@@ -41,7 +29,7 @@ This object provides a means to publish, subscribe, get history, check presence 
 * Auth key (optional) - The Auth key authorizing to publish on the channel, when Access Manager is enabled. 
 
 ### Responses
-PubNub returns a response with an HTTP Status Code.
+PubNub returns a response with an HTTP Status Code. The response is encoded in JSON.
 
 The most common codes include:
 * 200 – The call was successful. Refer to the detail usage by operation for more information on parsing the response.
